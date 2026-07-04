@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>foodpanda - Food Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl font-bold text-pink-600">foodpanda</span>
+                </div>
+                <div class="hidden md:flex gap-6 text-sm font-medium">
+                    <a href="#" onclick="showSection('home')" class="hover:text-pink-600">Restaurants</a>
+                    <a href="#" onclick="showCart()" class="hover:text-pink-600">Cart</a>
+                </div>
+            </div>
+
+            <div class="flex-1 max-w-xl mx-8">
+                <input id="search-input" type="text" placeholder="Search restaurants or dishes..." 
+                       class="w-full border border-gray-300 rounded-full px-6 py-3 focus:outline-none focus:border-pink-500"
+                       onkeyup="if(event.key === 'Enter') searchRestaurants()">
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button onclick="showLoginModal()" id="login-btn" class="font-medium">Log in</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home-section" class="section">
+        <!-- Hero -->
+        <div class="bg-gradient-to-r from-pink-500 to-rose-500 text-white py-20">
+            <div class="max-w-5xl mx-auto px-6 text-center">
+                <h1 class="text-5xl font-bold mb-6">Delicious food, delivered fast</h1>
+                <p class="text-xl">Order from your favorite restaurants</p>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <h2 class="text-2xl font-semibold mb-6">Popular Cuisines</h2>
+            <div id="categories" class="grid grid-cols-3 md:grid-cols-6 gap-4"></div>
+        </div>
+
+        <!-- Featured Restaurants -->
+        <div class="max-w-7xl mx-auto px-6 pb-16">
+            <h2 class="text-2xl font-semibold mb-6">Featured Restaurants</h2>
+            <div id="featured-restaurants" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="hidden fixed top-0 right-0 h-full w-96 bg-white shadow-2xl z-50 overflow-auto">
+        <div class="p-6 border-b flex justify-between">
+            <h2 class="text-2xl font-bold">Your Cart</h2>
+            <button onclick="hideCart()" class="text-3xl">×</button>
+        </div>
+        <div id="cart-items" class="p-6 space-y-6"></div>
+        <div class="p-6 border-t">
+            <div class="flex justify-between text-lg mb-6">
+                <span>Total</span>
+                <span id="cart-total" class="font-bold">₹0</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-pink-600 text-white py-4 rounded-2xl font-semibold">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full mx-4">
+            <h2 class="text-2xl font-bold mb-6">Welcome to foodpanda</h2>
+            <input id="login-email" type="text" placeholder="Email or Phone" class="w-full p-4 border rounded-2xl mb-4">
+            <button onclick="login()" class="w-full bg-pink-600 text-white py-4 rounded-2xl font-semibold">Sign In</button>
+            <p onclick="closeLoginModal()" class="text-center mt-6 text-pink-600 cursor-pointer">Close</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
